@@ -1,6 +1,6 @@
 Welcome to the zshclock wiki!
 
-Whenever the milestone with custom components is met, this wiki will be updated to properly educate you peeps on how zshclock builds clock components. Until then, this page will be an unofficial sketchpad to jot down general structure, processes, and rules as the clock is evolved.
+Whenever the milestone with custom components is met, this wiki will be updated to properly educate you peeps on how zshclock builds clock components. Until then, this page will be an unofficial reference to jot down general structure, processes, and rules as the clock is evolved.
 
 > [!TIP]
 > Believe nothing you read here, and only half of what you see pushed to [`evolution`](https://github.com/tenault/zshclock/tree/evolution)
@@ -36,15 +36,30 @@ With the following two exceptions, every variable stored in `zc` is namespaced t
     - `zc[vh]`: the viewport height
     - `zc[vw]`: the viewport width
     - `zc[components]`: a list of all active clock components
-- Configuration variables, which are editable at runtime, are neither namespaced nor non-namespaced. Each one is prefixed with a `:`, as if the namespace was null:
-    - `zc[:rate:input]`: the input refresh rate, default 50ms
+- Configuration variables, which are editable at runtime, are neither namespaced nor non-namespaced. Each one is prefixed with `:`, as if the namespace was null:
+    ```zsh  
+    zc[:rate:input]=50 # input timeout, default 50ms
+    ```
 
-When designing custom components, theres nothing stopping you from following your own format for variables and config options. There's also nothing stopping you from running `rm -rf /` on your work computer, but it's probably a bad idea. If you want to avoid potential name collisions, best to follow the conventions outlined above, hmm?
+When designing custom components, there's nothing stopping you from following your own format for variables and config options. There's also nothing stopping you from running `rm -rf /` on your work computer, but it's probably a bad idea. If you want to avoid potential name collisions and keep you clock running nice and smooth, best to follow the conventions outlined above, hmm?
 
 ### Components
 
 When zshclock first starts up, it runs `zc_plonk` to init all the config settings. Once done, it then runs `zc_build` (which, you guessed it, builds the clock, rendering each component statically) and `zc_drive` (which handles actually updating each component, as well as pretty much everything else)
 
-To do this effectively, each component should: register a `zc_add_<name>` function, register four variables inside it (`zc[<name>:h]`, `zc[<name>:w]`, `zc[<name>:y]`, `zc[name:x]`), and finally call `zc_paint <name> ...` at the end.
+At minimum, each component should register a `zc_add_<name>` function, and define five variables inside it:
 
-By convention, any other variables scoped locally inside the component should be prefixed with an `_`, to help distinguish them from intentionally public variables.
+- `zc[<name>:h]` _(height)_
+- `zc[<name>:w]` _(width)_
+- `zc[<name>:y]` _(y-origin)_
+- `zc[<name>:x]` _(x-origin)_
+- `zc[<name>:data]`
+
+The origin of each window is its top-left corner. Additionally, each component should also register a `zc_set_<name>` function which modifies `zc[<name>:data]` every clock cycle.
+
+> [!NOTE]
+> Your `zc_add` function is what tells zshclock how big your component is, where it's located, and what's supposed to go inside it. The function can contain whatever you want, but should remain focused on the initial setup of your component, as it's only run when zshclock is first built, or whenever it resizes.
+>
+> Your `zc_set` function, on the other hand, runs every clock refresh. If you want your component to remain static and never change, you can set `zc[<name>:static]=1` and skip defining this function. Alternatively, you can modify the height, width, and/or origin here to make your component move around. 
+
+By convention, any other variables scoped locally inside the component should be prefixed with `_`, to help separate them from intentionally public variables.
