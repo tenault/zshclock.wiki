@@ -24,10 +24,10 @@ zc[foo:bar]="baz"
 > One downside to this is that `zc` is unable to directly store other arrays. Trying to do so will result in a bad time. But just like with key splicing, we can take advantage of <ins>value splicing</ins>. zshclock provides two helper functions to assist with this: `zc_pack` and `zc_unpack`
 >
 > ```zsh
-> array=(one two three)
+> array=(one two three:four)
 > 
-> zc_pack foo:bar array       # zc[foo:bar]="one:two:three"
-> zc_unpack foo:bar new_array # new_array=(one two three)
+> zc_pack foo:bar array       # zc[foo:bar]="one@two@three:four"
+> zc_unpack foo:bar new_array # new_array=(one two three:four)
 > ```
 
 With the following two exceptions, every variable stored in `zc` is namespaced to the component it belongs to.
