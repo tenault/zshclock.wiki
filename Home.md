@@ -63,3 +63,20 @@ The origin of each window is its top-left corner. Additionally, each component s
 > Your `zc_set` function, on the other hand, runs every clock refresh. If you want your component to remain static and never change, you can set `zc[<name>:static]=1` and skip defining this function. Alternatively, you can modify the height, width, and/or origin here to make your component move around. 
 
 By convention, any other variables scoped locally inside the component should be prefixed with `_`, to help separate them from intentionally public variables.
+
+### Paint
+
+`zc_paint` is the core engine driving every screen refresh. It is responsible for iterating over every component (or specific components if given), collecting their data, and reformatting it for display. It transforms the data with ANSI escape sequences and creates a single string for `zc_write` to render.
+
+It currently operates in two modes: `default` and `masked`. In `default` mode, data is displayed as-is, formatting only color/position codes. In `masked` mode, the data is assumed to be masked with single characters, and transforms each occurence with a defined replacement (`0 -> 'OFF'`, `1 -> 'ON'`, etc).
+
+In either mode, the data is assumed to be in the format `line@line@line...`. Excluding position codes, each line is assumed to be complete, and `zc_paint` renders these lines from top to bottom, truncating to fit with the window dimensions. In other words, once a line is painted, it will not be returned to, so each component must handle all the necessary processing to ensure lines are displayed correctly.
+
+> [!TIP]
+> When formatting data in components, it's often easier (and more efficient) to process each character one at a time, rather than line-by-line. If you can create an array where each element represents a full character, then you can use `zc_interleave <array_name>` to automatically format it the way `zc_paint` requires:
+>
+> ```zsh
+> _staged=(a1@a2@a3@a4@a5 b1@b2@b3@b4@b5 c1@c2@c3@c4@c5)
+>
+> zc_interleave _staged # (a1@b1@c1 a2@b2@c2 a3@b3@c3 a4@b4@c4 a5@b5@c5)
+> ```
