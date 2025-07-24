@@ -80,3 +80,7 @@ In either mode, the data is assumed to be in the format `line@line@line...`. Exc
 >
 > zc_interleave _staged # (a1@b1@c1 a2@b2@c2 a3@b3@c3 a4@b4@c4 a5@b5@c5)
 > ```
+
+zshclock components can optionally set their `h`, `w`, `y`, and `x` parameters to `:auto`, which allows `zc_paint` to calculate those values based on component data. This enables things like automatic centering and correct positioning relative to other components.
+
+Optionally, a component can declare `zc[<name>:overlay]=1` to explicitly state the component should sit separate from the clock itself.
