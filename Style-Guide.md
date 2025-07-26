@@ -67,7 +67,32 @@ When contributing code, do you best to place your additions within an already-ex
 
 ### 2. Minimize gibberish
 
-Unsurprisingly, zshclock is written in zsh, a language so horrifically unbothered by readability that at times it almost feels intentional in its efforts to make you craft gibberish (looking at you, parameter expansions). The gibberish is unavoidable, so work the rest of your code around it. If you can, break gibberish and math expressions into multiple parts and utilize extra variables.
+Unsurprisingly, zshclock is written in zsh, a language so horrifically unbothered by readability that at times it almost feels intentional in its efforts to make you craft gibberish (looking at you, parameter expansions). The gibberish is unavoidable, so work the rest of your code around it. Break gibberish and dense expressions into multiple parts whenever you can, and don't be afraid to use extra variables.
+
+:white_check_mark: __Do__
+```zsh
+local _input=(${(As: :)1})
+local _command=${(L)_input[1]//\\/\\\\}
+
+local _commands
+ztc:steal :commands _commands
+
+if (( _commands[(Ie)$_command] )); then
+    ztc:parse:$_command ${_input:1}
+    ztc:commander:leave
+fi
+```
+
+:x: __Don't__
+```zsh
+local _commands
+ztc:steal :commands _commands
+
+if (( _commands[(Ie)${(L)${(As: :)1}[1]//\\/\\\\}] )); then
+    ztc:parse:${(L)${(As: :)1}[1]//\\/\\\\} ${${(As: :)1}:1}
+    ztc:commander:leave
+fi
+```
 
 ---
 
@@ -179,3 +204,11 @@ done
 ```zsh
 local _w=(); for _i in {1..$_l}; do local _s; for _e in $_a; do local _b=(${(As:@:)_e}); _s+=($_b[$_i]); done; _w+=(${(j:@:)_s}); done
 ```
+
+---
+
+### 6. Limit core functions to five-letters
+
+This is the _only_ rule that actually contributes nothing to the codebase, and likely ruins readability, but the precedent was established and it won't be broken now. Every core function (`ztc:<function_name>`) is limited to a five-letter name, for literally no reason. Consider it a fun linguistic challenge. Examples include `ztc:write`, `ztc:alter`, `ztc:drive`, etc.
+
+In practice, you can most likely forget this rule exists. Component code (or anything else outside of the core functions) is not limited by this restriction, and the code you contribute will almost certainly not add a brand-new core function. But in the rare case you do exactly that, then keep the pattern going and give it a neat five-letter name.
