@@ -32,6 +32,9 @@ So are these:
 
 Ever the clever program, zshclock correctly parses flares whether they're followed by a space or not.
 
+> [!NOTE]
+> The only flare this spacing rule _doesn't_ apply to is `@n`, which acts as a newline and preserves spaces before and after it. 
+
 > But hang on! What if I want to bold the words `old man` in this sentence?
 > ```zsh
 > "That @bold man is@r bold!"
@@ -47,6 +50,3 @@ And just to show off, even though you don't need to use parentheses and spaces t
 ```zsh
 "That @(b) old man @(r) is bold!" # No double spaces here!
 ```
-
-> [!NOTE]
-> The only flare this spacing rule _doesn't_ apply to is `@n`, which acts as a newline and preserves spaces before and after it. 
