@@ -1,5 +1,7 @@
 zshclock uses a special syntax for text formatting, similar to escape codes like `\n` or `\e`.
 
+### Examples
+
 Let's say you have some text you want bolded:
 ```zsh
 "I want this text to be bold."
@@ -50,3 +52,11 @@ And just to show off, even though you don't need to use parentheses and spaces t
 ```zsh
 "That @(b) old man @(r) is bold!" # No double spaces here!
 ```
+
+### List of Flares
+
+Flare | Description
+--- | ---
+`@n` | Inserts a newline
+`@r` `@reset` | Restores the text color/style to default
+`@b` `@bold` | Makes the following text bold
