@@ -16,3 +16,20 @@ The origin of each window is its top-left corner. Additionally, each component s
 > Your `ztc:alter` function, on the other hand, runs every clock refresh. If you want your component to remain static and never change, you can set `ztc[<name>:static]=1` and skip defining this function. Alternatively, you can modify the height, width, and/or origin here to make your component move around. 
 
 By convention, any other variables scoped locally inside the component should be prefixed with `_`, to help separate them from intentionally public variables.
+
+### List of Configurables
+
+All configurables take the form `ztc[<component>:<name>]`, where `<component>` is the name of your component, and `<name>` is the name of the configurable setting. Only the first five settings need to be declared by a component; all other settings are optional.
+
+Name | Type | Description
+--- | --- | ---
+`h` | `Int` | Component height in lines
+`w` | `Int` | Component width in cells
+`y` | `Int` | Component y-origin
+`x` | `Int` | Component x-origin
+`data` | `String` | Component display data
+| |
+`overlay` | `Bool` | Controls whether this component floats above others or moves with them
+`static` | `Bool` | Declares whether this component mutates on clock refreshes
+| |
+`data:format` | `String` | If set to `masked`, this allows data to be transformed in a rigid way during paints. <br> If set to `raw`, this prevents flare expansions and other data processing.
