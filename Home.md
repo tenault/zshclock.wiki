@@ -20,17 +20,19 @@ Internally, zshclock relies on a dictionary `ztc` for state management. Ideally,
 ztc[foo:bar]="baz"
 ```
 
-> [!IMPORTANT]
-> One downside to this is that `ztc` is unable to directly store other arrays. Trying to do so will result in a bad time. But just like with key splicing, we can take advantage of <ins>value splicing</ins>. zshclock provides two helper functions to assist with this: `ztc:stash` and `ztc:steal`
->
-> ```zsh
-> array=(one two three:four)
-> 
-> ztc:stash foo:bar array       # ztc[foo:bar]="one@two@three:four"
-> ztc:steal foo:bar new_array # new_array=(one two three:four)
-> ```
+One downside to this is that `ztc` is unable to directly store other arrays. Trying to do so will result in a bad time. But just like with key splicing, we can take advantage of <ins>value splicing</ins>. zshclock provides two helper functions to assist with this: `ztc:stash` and `ztc:steal`:
 
-With the following two exceptions, every variable stored in `zc` is namespaced to the component it belongs to.
+```zsh
+array=(one two three:four)
+
+ztc:stash foo:bar array       # ztc[foo:bar]="one@ntwo@nthree:four"
+ztc:steal foo:bar new_array # new_array=(one two three:four)
+```
+
+> [!IMPORTANT]
+> It's _highly recommended_ to only store/retrieve component data with `ztc:stash` and `ztc:steal`, to ensure flares are properly handled/escaped.
+
+With the following two exceptions, every variable stored in `ztc` is namespaced to the component it belongs to.
 
 - Global variables, ie. variables accessible to _all_ components, have no namespace. Currently, there are only three such variables:
     - `ztc[vh]`: the viewport height
