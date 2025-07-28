@@ -43,3 +43,4 @@ Flare | Description
 `@n` | Inserts a newline
 `@r` `@reset` | Restores the text color/style to default
 `@b` `@bold` | Makes the following text __bold__
+`@i` `@invert` | Swaps the foreground and background colors
