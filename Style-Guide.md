@@ -44,11 +44,18 @@ zshclock follows a unique format for code organization, akin to html headings. U
 # Logically groups functions/top-level statements and labels major sections.
 ```
 ```zsh
-# ┌──────────────────┐
-# │    subheading    │
-# └──────────────────┘
+# ┌───────────────┐
+# │    heading    │
+# └───────────────┘
 
-# Logically groups functions/objects and statements together within a top-level section.
+# Groups functions/objects together within a top-level section.
+```
+```zsh
+# ┌╴╴╴╴╴╴╴╴╴╴╴╴╴╴╴╴╴╴┐
+# ╎    subheading    ╎
+# └╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶╶┘
+
+# Sub-groups functions/objects together under a heading.
 ```
 ```zsh
 # ───── minor heading ─────
@@ -58,7 +65,7 @@ zshclock follows a unique format for code organization, akin to html headings. U
 ```zsh
 # ╶╶╶╶╶ minor subheading ╴╴╴╴╴
 
-# Groups statements/labels sections within loops
+# Sub-groups statements/labels sections within loops/nested blocks
 ```
 
 When contributing code, do you best to place your additions within an already-existing section, or create new ones as needed. Avoid overusing headings.
