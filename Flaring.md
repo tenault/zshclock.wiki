@@ -40,7 +40,7 @@ Ah, keen eye! Well, zshclock prepared for that! Every flare can optionally be wr
 Flare | Description
 --- | ---
 `@@` | Inserts a literal `@`
-`@n` | Inserts a newline
+`@n` `@newline` | Inserts a newline
 `@r` `@reset` | Restores the text color/style to default
 `@b` `@bold` | Makes the following text __bold__
 `@i` `@invert` | Swaps the foreground and background colors
