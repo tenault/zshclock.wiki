@@ -3,6 +3,8 @@
 
 For the tables below, a command marked with `ztc` indicates this feature/behavior is new with zshclock, and is not present/usable in the original peaclock.
 
+---
+
 ### Shortcuts
 
 When zshclock first starts up, all that's displayed is the default clockface (unless you've already setup a config file). Despite the lack of any visible input areas, there are several shortcuts you can use to quickly reconfigure the clock.
@@ -12,6 +14,8 @@ Shortcut | Description | Notes |
 `q` `Q` | Quits zshclock and returns to the terminal
 `:` `<enter>` | Opens the [command bar](#command-bar) | _If no command is typed, `<ENTER>` closes it again_
 `<esc>` | Closes the command bar <br> Clears status messages
+
+---
 
 ### Command Bar
 
@@ -32,9 +36,9 @@ Key | Description
 `<right>` | Move the cursor right
 :x: `<tab>` | Autocomplete the command
 
-#### Unix Control Keys
+#### Terminal Shortcuts
 
-zshclock also fully supports all [unix/command line control keys](https://en.wikipedia.org/wiki/Control_key), with some exceptions/changes in behavior:
+The command bar also fully supports unix terminal shortcuts:
 
 Key | Description | Alias
 --- | :--- | :---
@@ -48,8 +52,8 @@ Key | Description | Alias
 `<ctrl-h>` | Delete the character under the cursor | `<backspace>`
 :x: `<ctrl-i>`<sup>ztc</sup> | Autocomplete the command | `<tab>`
 `<ctrl-j>`<sup>ztc</sup> | Line feed/newline | Handled like `<enter>`
-`<ctrl-k>`<sup>ztc</sup> | Delete from the cursor to the end
-`<ctrl-l>`<sup>ztc</sup> | Clear the input
+`<ctrl-k>`<sup>ztc</sup> | Forward delete from the cursor to the end
+`<ctrl-l>`<sup>ztc</sup> | Clear the input _(saving in history)_
 `<ctrl-m>`<sup>ztc</sup> | Submit the input <br> Open the command bar if closed <br> Close the command bar if empty | `<enter>`
 :x: `<ctrl-n>`<sup>ztc</sup> | Next line in history | `<down>`
 :x: `<ctrl-o>`<sup>ztc</sup> | Submit the input + display next line in history
@@ -58,8 +62,12 @@ Key | Description | Alias
 :x: `<ctrl-r>`<sup>ztc</sup> | Display/search command history
 :x: `<ctrl-s>`<sup>ztc</sup> | Resume clock output
 `<ctrl-t>`<sup>ztc</sup> | Swap the two characters around the cursor
-`<ctrl-u>` | Delete from the beginning to the cursor
+`<ctrl-u>` | Delete from the cursor to the beginning
+`<ctrl-v>`<sup>_disabled_</sup> | Literal insert
+:o: `<ctrl-w>`<sup>ztc</sup> | Delete from the cursor to the beginning of the word
+:x: `<ctrl-x>`<sup>ztc</sup> | Alternate between the cursor and the beginning
 `<ctrl-y>`<sup>ztc</sup> | Paste deleted text
+:o: `<ctrl-z>`<sup>ztc</sup> | Suspend the clock
 
 #### Commands
 
