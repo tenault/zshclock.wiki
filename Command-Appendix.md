@@ -1,6 +1,6 @@
 zshclock comes jam-packed with a bunch of commands for the ultimate experience in customization.
 
-Below is a list of all available commands from the original peaclock, and the current status of their implementation. For backwards-compatibility, all peaclock commands are valid in zshclock, and always will be. zshclock provides its own commands on top of this, as shown by the `ztc` tag.
+Below is a list of all available commands from the original peaclock, and the current status of their implementation. For backwards-compatibility, all peaclock commands are valid in zshclock, and always will be. zshclock provides its own commands on top of this, as indicated by the `ztc` tag.
 
 Symbol | Meaning
 :---: | ---
@@ -11,7 +11,7 @@ Symbol | Meaning
 
 Status | Shortcut | Command | Arguments | Description
 | :---: | --- | --- | --- | ---
-:white_circle: | `:` `<ENTER>`<sup>ztc</sup> ||| Enter command bar
+:white_check_mark: | `:` `<ENTER>`<sup>ztc</sup> ||| Enter command bar
 :white_check_mark: | `<ESC>` ||| Exit command bar, clear status
 :white_check_mark: | `q`, `Q`, `<CTRL-C>` | `q`<sup>ztc</sup> `quit`, `exit` | | Exit zshclock
 :o: | `?`<sup>ztc</sup> | `help <search>` | `str` | View usage, optionally by command
@@ -26,7 +26,7 @@ Status | Shortcut | Command | Arguments | Description
 :x: || `rate-status <ms>` | `int` | How long to display status messages for
 :x: || `locale <locale>` | `str` | Set the locale, e.g. `en_US.utf8`
 :x: || `timezone <zone>` | `str` | Set the timezone, e.g. `America/Vancouver`
-:o: || `date <format>` | `str` | Set the date format string
+:white_circle: || `date <format>` | `str` | Set the date format string
 :x: || `fill <str>` | `str` | Set the character(s) to fill each clock block
 :x: || `fill-active <str>` | `str` | Set the character(s) to fill each active clock block
 :x: || `fill-inactive <str>` | `str` | Set the character(s) to fill each inactive clock block
