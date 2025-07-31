@@ -30,7 +30,7 @@ ztc:steal foo:bar new_array # new_array=(one two three:four)
 ```
 
 > [!IMPORTANT]
-> It's _highly recommended_ to only store/retrieve component data with `ztc:stash` and `ztc:steal`, to ensure flares are properly handled/escaped.
+> It's _highly recommended_ to only store/retrieve component data with `ztc:stash` and `ztc:steal`, to ensure [text flares](https://github.com/tenault/zshclock/wiki/Flaring) are properly handled/escaped.
 
 With the following two exceptions, every variable stored in `ztc` is namespaced to the component it belongs to.
 
@@ -43,7 +43,7 @@ With the following two exceptions, every variable stored in `ztc` is namespaced 
     ztc[:rate:input]=50 # input timeout, default 50ms
     ```
 
-When designing custom components, there's nothing stopping you from following your own format for variables and config options. There's also nothing stopping you from running `rm -rf /` on your work computer, but it's probably a bad idea. If you want to avoid potential name collisions and keep you clock running nice and smooth, best to follow the conventions outlined above, hmm?
+When designing custom components, there's nothing stopping you from following your own format for variables and config options. There's also nothing stopping you from running `rm -rf /` on your work computer, but it's probably a bad idea. If you want to avoid potential name collisions and keep your clock running nice and smooth, best to follow the conventions outlined above, hmm?
 
 ### Components
 
@@ -53,12 +53,12 @@ See [Components](https://github.com/tenault/zshclock/wiki/Components)
 
 `ztc:paint` is the core engine driving every screen refresh. It is responsible for iterating over every component (or specific components if given), collecting their data, and reformatting it for display. It transforms the data with ANSI escape sequences and creates a single string for `ztc:write` to render.
 
-It currently operates in two modes: `default` and `masked`, set by `ztc[<name>:data:format]`. In `default` mode, data is displayed as-is, formatting only color/position codes. In `masked` mode, the data is assumed to be masked with single characters, and transforms each occurence with a defined replacement (`0 -> 'OFF'`, `1 -> 'ON'`, etc).
+It currently operates in two modes: `default` and `masked`, set by `ztc[<name>:data:format]`. In `default` mode, data is displayed as-is, formatting only position and text flares. In `masked` mode, the data is assumed to be masked with single characters, and transforms each occurence with a defined replacement (`0 -> 'OFF'`, `1 -> 'ON'`, etc).
 
-In either mode, the data is assumed to be in the format `line@line@line...`. Excluding position codes, each line is assumed to be complete, and `ztc:paint` renders these lines from top to bottom, truncating to fit with the window dimensions. In other words, once a line is painted, it will not be returned to, so each component must handle all the necessary processing to ensure lines are displayed correctly.
+In either mode, the data is assumed to be in the format `line@nline@nline...`. Excluding position codes, each line is assumed to be complete, and `ztc:paint` renders these lines from top to bottom, truncating to fit with the window dimensions. In other words, once a line is painted, it will not be returned to, so each component must handle all the necessary processing to ensure lines are arranged correctly.
 
 > [!TIP]
-> When formatting data in components, it's often easier (and more efficient) to process each character one at a time, rather than line-by-line. If you can create an array where each element represents a full character, then you can use `ztc:weave <array_name>` to automatically format it the way `ztc:paint` requires:
+> When formatting data in components, especially in `masked` mode, it's often easier (and more efficient) to process each character one at a time, rather than line-by-line. If you can create an array where each element represents a full character, then you can use `ztc:weave <array_name>` to automatically format it the way `ztc:paint` requires:
 >
 > ```zsh
 > _staged=(a1@a2@a3@a4@a5 b1@b2@b3@b4@b5 c1@c2@c3@c4@c5)
