@@ -32,4 +32,4 @@ Name | Type | Description
 `overlay` | `Bool` | Controls whether this component floats above others or moves with them
 `static` | `Bool` | Declares whether this component mutates on clock refreshes
 | |
-`data:format` | `String` | If set to `masked`, this allows data to be transformed/expanded in a predefined way during paints.
+`data:format` | `String` | If set to `masked`, this allows data to be transformed/expanded according to `data:key` during paints.
