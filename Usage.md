@@ -53,7 +53,7 @@ Key | Description | Alias
 :x: `<ctrl-i>`<sup>ztc</sup> | Autocomplete the command | `<tab>`
 `<ctrl-j>`<sup>ztc</sup> | Line feed/newline | Handled like `<enter>`
 `<ctrl-k>`<sup>ztc</sup> | Forward delete from the cursor to the end
-`<ctrl-l>`<sup>ztc</sup> | Clear the input _(saving in history)_
+`<ctrl-l>`<sup>ztc</sup> | Clear the input
 `<ctrl-m>`<sup>ztc</sup> | Submit the input <br> Open the command bar if closed <br> Close the command bar if empty | `<enter>`
 :x: `<ctrl-n>`<sup>ztc</sup> | Next line in history | `<down>`
 :x: `<ctrl-o>`<sup>ztc</sup> | Submit the input + display next line in history
@@ -61,11 +61,11 @@ Key | Description | Alias
 :x: `<ctrl-q>`<sup>ztc</sup> | Pause clock output
 :x: `<ctrl-r>`<sup>ztc</sup> | Display/search command history
 :x: `<ctrl-s>`<sup>ztc</sup> | Resume clock output
-`<ctrl-t>`<sup>ztc</sup> | Swap the two characters around the cursor
+`<ctrl-t>`<sup>ztc</sup> | Swap two characters around the cursor
 `<ctrl-u>` | Delete from the cursor to the beginning
 `<ctrl-v>`<sup>_disabled_</sup> | Literal insert
-:o: `<ctrl-w>`<sup>ztc</sup> | Delete from the cursor to the beginning of the word
-:x: `<ctrl-x>`<sup>ztc</sup> | Alternate between the cursor and the beginning
+`<ctrl-w>`<sup>ztc</sup> | Delete from the cursor to the beginning of current word
+`<ctrl-x>`<sup>ztc</sup> | Alternate the cursor between its current position and the beginning
 `<ctrl-y>`<sup>ztc</sup> | Paste deleted text
 :o: `<ctrl-z>`<sup>ztc</sup> | Suspend the clock
 
