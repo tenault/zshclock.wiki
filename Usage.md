@@ -9,9 +9,9 @@ When zshclock first starts up, all that's displayed is the default clockface (un
 
 Shortcut | Description | Notes |
 --- | :--- | :---
-`q` `Q` `<CTRL-C>` | Quits zshclock and returns to the terminal | _`<CTRL_C>` returns error code `1`_
-`:` `<ENTER>` | Opens the [command bar](#command-bar) | _If no command is typed, `<ENTER>` closes it again_
-`<ESC>` | Closes the command bar <br> Clears status messages
+`q` `Q` | Quits zshclock and returns to the terminal
+`:` `<enter>` | Opens the [command bar](#command-bar) | _If no command is typed, `<ENTER>` closes it again_
+`<esc>` | Closes the command bar <br> Clears status messages
 
 ### Command Bar
 
@@ -23,11 +23,43 @@ Using the command bar is fairly straight-forward, and works how you'd expect.
 
 Key | Description
 --- | :---
-`<ESC>` | Closes the command bar, cancelling the input <br> Clears status messages<sup>ztc</sup>
-`<ENTER>` | Submits the input <br> Closes the command bar if empty<sup>ztc</sup>
-`<BACKSPACE>` | Deletes the character under the cursor
-`<LEFT>` | Moves the cursor left
-`<RIGHT>` | Moves the cursor right
+`<esc>` | Close the command bar <br> Clear status messages<sup>ztc</sup>
+`<enter>` | Submit the input <br> Open the command bar if closed<sup>ztc</sup> <br> Close the command bar if empty<sup>ztc</sup>
+`<backspace>` | Delete the character under the cursor
+:x: `<up>` | Previous line in history
+:x: `<down>` | Next line in history
+`<left>` | Move the cursor left
+`<right>` | Move the cursor right
+:x: `<tab>` | Autocomplete the command
+
+#### Unix Control Keys
+
+zshclock also fully supports all [unix/command line control keys](https://en.wikipedia.org/wiki/Control_key), with some exceptions/changes in behavior:
+
+Key | Description | Alias
+--- | :--- | :---
+`<ctrl-a>` | Move the cursor to the beginning
+`<ctrl-b>` | Move the cursor left | `<left>`
+`<ctrl-c>` | Force-quit zshclock with status code `1`
+`<ctrl-d>` | Forward delete the character above the cursor <br> Close the command bar if empty<sup>ztc</sup>
+`<ctrl-e>` | Move the cursor to the end
+`<ctrl-f>` | Move the cursor right | `<right>`
+`<ctrl-g>`<sup>ztc</sup> | Abort the input | `<esc>`
+`<ctrl-h>` | Delete the character under the cursor | `<backspace>`
+:x: `<ctrl-i>`<sup>ztc</sup> | Autocomplete the command | `<tab>`
+`<ctrl-j>`<sup>ztc</sup> | Line feed/newline | Handled like `<enter>`
+`<ctrl-k>`<sup>ztc</sup> | Delete from the cursor to the end
+`<ctrl-l>`<sup>ztc</sup> | Clear the input
+`<ctrl-m>`<sup>ztc</sup> | Submit the input <br> Open the command bar if closed <br> Close the command bar if empty | `<enter>`
+:x: `<ctrl-n>`<sup>ztc</sup> | Next line in history | `<down>`
+:x: `<ctrl-o>`<sup>ztc</sup> | Submit the input + display next line in history
+:x: `<ctrl-p>`<sup>ztc</sup> | Previous line in history | `<up>`
+:x: `<ctrl-q>`<sup>ztc</sup> | Pause clock output
+:x: `<ctrl-r>`<sup>ztc</sup> | Display/search command history
+:x: `<ctrl-s>`<sup>ztc</sup> | Resume clock output
+`<ctrl-t>`<sup>ztc</sup> | Swap the two characters around the cursor
+`<ctrl-u>` | Delete from the beginning to the cursor
+`<ctrl-y>`<sup>ztc</sup> | Paste deleted text
 
 #### Commands
 
