@@ -9,11 +9,11 @@ For the tables below, a command marked with `ztc` indicates this feature/behavio
 
 When zshclock first starts up, all that's displayed is the default clockface (unless you've already setup a config file). Despite the lack of any visible input areas, there are several shortcuts you can use to quickly reconfigure the clock.
 
-Shortcut | Description | Notes |
---- | :--- | :---
-`q` `Q` | Quits zshclock and returns to the terminal
-`:` `<enter>` | Opens the [command bar](#command-bar) | _If no command is typed, `<ENTER>` closes it again_
-`<esc>` | Closes the command bar <br> Clears status messages
+Shortcut | Description
+--- | :---
+`q` `Q` | Quit zshclock and returns to the terminal
+`:` `<enter>` | Open the [command bar](#command-bar)
+`<esc>` | Close the command bar <br> Clear status messages
 
 ---
 
@@ -35,8 +35,18 @@ Key | Description
 `<left>` | Move the cursor left
 `<right>` | Move the cursor right
 :x: `<tab>` | Autocomplete the command
+`<alt-backspace>`<sup>ztc</sup> | Delete word
+`<alt-left>`<sup>ztc</sup> | Move the cursor one word left
+`<alt-right>`<sup>ztc</sup> | Move the cursor one word right
 
-#### Terminal Shortcuts
+> [!NOTE]
+> On macOS, if the `<alt>` key is not working as expected, make sure your terminal is reading it correctly:
+>
+> - In the built-in Terminal, go to Settings 〉 Profiles 〉 Keyboard and make sure "Use Option as Meta" is checked.
+> - In third-party terminals, this setting may reside in a config file.
+
+<details>
+<summary>Unix Terminal Shortcuts</summary>
 
 The command bar also fully supports unix terminal shortcuts:
 
@@ -51,9 +61,9 @@ Key | Description | Alias
 `<ctrl-g>`<sup>ztc</sup> | Abort the input | `<esc>`
 `<ctrl-h>` | Delete the character under the cursor | `<backspace>`
 :x: `<ctrl-i>`<sup>ztc</sup> | Autocomplete the command | `<tab>`
-`<ctrl-j>`<sup>ztc</sup> | Line feed/newline | Handled like `<enter>`
+`<ctrl-j>`<sup>ztc</sup> | Line feed/newline _(handled like `<enter>`)_
 `<ctrl-k>`<sup>ztc</sup> | Forward delete from the cursor to the end
-`<ctrl-l>`<sup>ztc</sup> | Clear the input
+`<ctrl-l>`<sup>ztc</sup> | Clear screen _(empties the input)_
 `<ctrl-m>`<sup>ztc</sup> | Submit the input <br> Open the command bar if closed <br> Close the command bar if empty | `<enter>`
 :x: `<ctrl-n>`<sup>ztc</sup> | Next line in history | `<down>`
 :x: `<ctrl-o>`<sup>ztc</sup> | Submit the input + display next line in history
@@ -64,10 +74,16 @@ Key | Description | Alias
 `<ctrl-t>`<sup>ztc</sup> | Swap two characters around the cursor
 `<ctrl-u>` | Delete from the cursor to the beginning
 `<ctrl-v>`<sup>_disabled_</sup> | Literal insert
-`<ctrl-w>`<sup>ztc</sup> | Delete from the cursor to the beginning of current word
+`<ctrl-w>`<sup>ztc</sup> | Delete from the cursor to the beginning of current word | `<alt-backspace>`
 `<ctrl-x>`<sup>ztc</sup> | Alternate the cursor between its current position and the beginning
 `<ctrl-y>`<sup>ztc</sup> | Paste deleted text
-:o: `<ctrl-z>`<sup>ztc</sup> | Suspend the clock
+:o: `<ctrl-z>`<sup>ztc</sup> | Suspend zshclock
+|||
+`<alt-b>`<sup>ztc</sup> | Move the cursor one word left | `<alt-left>`
+`<alt-d>`<sup>ztc</sup> | Forward delete from the cursor to the end of the current word
+`<alt-f>`<sup>ztc</sup> | Move the cursor one word right | `<alt-right>`
+
+</details>
 
 #### Commands
 
