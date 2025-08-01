@@ -214,7 +214,173 @@ local _w=(); for _i in {1..$_l}; do local _s; for _e in $_a; do local _b=(${(As:
 
 ---
 
-### 6. Limit core functions to five-letters
+### 6. Make use of whitespace (contd.)
+
+Case statements can be formatted in several ways, depending on how dense they are. In general, try to collapse your statements as much as possible. If each case can fit on a signle line, squish all cases to reflect that. If one case breaks across multiple lines, _all_ cases must sit across multiple lines, even if those cases consist of only a single line. Do not mix squished and non-squished cases in a single statement.
+
+Normally, if a case breaks across multiple lines, the terminator `;;` sits on its own line. However, if the entire case is wrapped in an `if` or `for`/`while` block, then it's acceptable to attach the terminator to the completion command (`fi`, `done`, `esac`). This exception does _not_ apply if the case contains other lines outside the `if`/`for`/`while` block
+
+:white_check_mark: __Do__
+```zsh
+case $_character in
+    (0) _mask=(111 101 101 101 111) ;;
+    (1) _mask=(001 001 001 001 001) ;;
+    (2) _mask=(111 001 111 100 111) ;;
+    (3) _mask=(111 001 111 001 111) ;;
+    (4) _mask=(101 101 111 001 001) ;;
+    (5) _mask=(111 100 111 001 111) ;;
+    (6) _mask=(111 100 111 101 111) ;;
+    (7) _mask=(111 001 001 001 001) ;;
+    (8) _mask=(111 101 111 101 111) ;;
+    (9) _mask=(111 101 111 001 111) ;;
+    (:) _mask=( 0   1   0   1   0 ) ;;
+esac
+```
+:white_check_mark: __Do__
+```zsh
+case $_command in
+    (q|quit|exit)
+        ztc:clean
+        ;;
+    (*)
+        if (( _commands[(Ie)$_command] )); then
+            ztc:parse:$_command ${_input:1}
+            ztc:commander:leave
+        fi ;;
+esac
+```
+:x: __Don't__
+```zsh
+case $_character in
+    (0)
+        _mask=(111 101 101 101 111)
+        ;;
+    (1)
+        _mask=(001 001 001 001 001)
+        ;;
+    (2)
+        _mask=(111 001 111 100 111)
+        ;;
+
+    # ╶╶╶╶╶ etc... ╴╴╴╴╴
+
+    (:)
+        _mask=( 0   1   0   1   0 )
+        ;;
+esac
+```
+:x: __Don't__
+```zsh
+case $_character in
+    (0) _mask=(111 101 101 101 111)
+        ;;
+    (1) _mask=(001 001 001 001 001) ;;
+    (2)
+        _mask=(111 001 111 100 111)
+        ;;
+    # ╶╶╶╶╶ etc... ╴╴╴╴╴
+
+    (:)
+        _mask=( 0   1   0   1   0 ) ;;
+esac
+```
+:x: __Don't__
+```zsh
+case $_command in
+    (q|quit|exit) ztc:clean ;;
+    (*)
+        if (( _commands[(Ie)$_command] )); then
+            ztc:parse:$_command ${_input:1}
+            ztc:commander:leave
+        fi ;;
+esac
+```
+:x: __Don't__
+```zsh
+case $_command in
+    (q|quit|exit)
+        ztc:clean
+        ;;
+    (*)
+        if (( _commands[(Ie)$_command] )); then
+            ztc:parse:$_command ${_input:1}
+            ztc:commander:leave
+        fi
+        ;; # <-- this should sit with `fi` above
+esac
+```
+:x: __Don't__
+```zsh
+($'\x17')
+    local _erase=${(*)${_input:0:_index}/%[[:space:]]#} # trim trailing spaces
+    local _trim=${(MS)_erase##[[:graph:]]*[[:graph:]]}  # trim all whitespace
+
+    if [[ -z $_trim ]]; then _trim=${(MS)_erase##[[:graph:]]}; fi
+
+    if [[ ! $_erase =~ ' ' ]]; then _erase=''
+    else _erase="${_erase%[[:space:]]*} "; fi ;;  # <-- here, the terminator should be on its own line
+```
+
+If a case statement contains minor subheadings to help organize the code, then the formatting for each case should be considered individually:
+
+:white_check_mark: __Do__
+```zsh
+case $_key in
+
+    # ╶╶╶╶╶ <ctrl-a> (move cursor to beginning) ╴╴╴╴╴
+
+    ($'\x1') ztc[commander:cursor]=${#_input} ;;
+
+    # ╶╶╶╶╶ <ctrl-b> (<left>) ╴╴╴╴╴
+
+    ($'\x2') if (( _index > 0 )); then (( ztc[commander:cursor]++ )); fi ;;
+
+    # ╶╶╶╶╶ <ctrl-d> (forward delete) ╴╴╴╴╴
+
+    ($'\x4')
+        if (( ${#_input} == 0 )); then ztc:commander:leave
+        else
+            if (( _index != ${#_input} )); then
+                ztc[commander:input]=${_input:0:_index}${_input:$(( _index + 1 ))}
+                (( ztc[commander:cursor]-- ))
+            fi
+        fi ;;
+
+esac
+```
+:x: __Don't__
+```zsh
+case $_key in
+
+    # ╶╶╶╶╶ <ctrl-a> (move cursor to beginning) ╴╴╴╴╴
+
+    ($'\x1')
+        ztc[commander:cursor]=${#_input}
+        ;;
+
+    # ╶╶╶╶╶ <ctrl-b> (<left>) ╴╴╴╴╴
+
+    ($'\x2')
+        if (( _index > 0 )); then (( ztc[commander:cursor]++ )); fi
+        ;;
+
+    # ╶╶╶╶╶ <ctrl-d> (forward delete) ╴╴╴╴╴
+
+    ($'\x4')
+        if (( ${#_input} == 0 )); then ztc:commander:leave
+        else
+            if (( _index != ${#_input} )); then
+                ztc[commander:input]=${_input:0:_index}${_input:$(( _index + 1 ))}
+                (( ztc[commander:cursor]-- ))
+            fi
+        fi ;;
+
+esac
+```
+
+---
+
+### 7. Limit core functions to five-letters
 
 This is the _only_ rule that actually contributes nothing to the codebase, and likely ruins readability, but the precedent was established and it won't be broken now. Every core function (`ztc:<function_name>`) is limited to a five-letter name, for literally no reason. Consider it a fun linguistic challenge. Examples include `ztc:write`, `ztc:alter`, `ztc:drive`, etc.
 
