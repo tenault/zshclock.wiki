@@ -80,8 +80,14 @@ Key | Description | Alias
 :o: `<ctrl-z>`<sup>ztc</sup> | Suspend zshclock
 |||
 `<alt-b>`<sup>ztc</sup> | Move the cursor one word left | `<alt-left>`
+`<alt-c>`<sup>ztc</sup> | Capitalize the current word
 `<alt-d>`<sup>ztc</sup> | Forward delete from the cursor to the end of the current word
 `<alt-f>`<sup>ztc</sup> | Move the cursor one word right | `<alt-right>`
+`<alt-l>`<sup>ztc</sup> | Lowercase the current word
+`<alt-t>`<sup>ztc</sup> | Swap two words around the cursor
+`<alt-u>`<sup>ztc</sup> | Uppercase the current word
+
+_Shortcut behaviors follow the actions described in `man bash` as closely as possible_
 
 </details>
 
