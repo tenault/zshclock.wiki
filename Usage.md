@@ -50,6 +50,7 @@ Key | Description
 <details>
 <summary>Unix Terminal Shortcuts</summary>
 
+<a name="shortcuts"></a>
 The command bar also fully supports unix terminal shortcuts:
 
 Key | Description | Alias
