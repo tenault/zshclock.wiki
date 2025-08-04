@@ -91,6 +91,8 @@ Key | Description | Alias
 `<alt-p>`<sup>ztc</sup> | Previous line in history based on the current input | `<alt-up>`
 `<alt-t>`<sup>ztc</sup> | Swap two words around the cursor
 `<alt-u>`<sup>ztc</sup> | Uppercase the current word
+`<alt-shift-,>`<sup>ztc</sup> | Retrieve the first line in history
+`<alt-shift-.>`<sup>ztc</sup> | Retrieve the last line in history
 
 _Shortcut behaviors follow the actions described in `man bash` as closely as possible_
 
