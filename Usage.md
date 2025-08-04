@@ -30,14 +30,14 @@ Key | Description
 `<esc>` | Close the command bar <br> Clear status messages<sup>ztc</sup>
 `<enter>` | Submit the input <br> Open the command bar if closed<sup>ztc</sup> <br> Close the command bar if empty<sup>ztc</sup>
 `<backspace>` | Delete the character under the cursor
-:o: `<up>` | Previous line in history
-:o: `<down>` | Next line in history
+`<up>` | Previous line in history
+`<down>` | Next line in history
 `<left>` | Move the cursor left
 `<right>` | Move the cursor right
 :x: `<tab>` | Autocomplete the command
 `<alt-backspace>`<sup>ztc</sup> | Delete word
-:o: `<alt-up>`<sup>ztc</sup> | Previous line in history based on the current input
-:o: `<alt-down>`<sup>ztc</sup> | Next line in history based on the current input
+`<alt-up>`<sup>ztc</sup> | Previous line in history based on the current input
+`<alt-down>`<sup>ztc</sup> | Next line in history based on the current input
 `<alt-left>`<sup>ztc</sup> | Move the cursor one word left
 `<alt-right>`<sup>ztc</sup> | Move the cursor one word right
 
@@ -68,9 +68,9 @@ Key | Description | Alias
 `<ctrl-k>`<sup>ztc</sup> | Forward delete from the cursor to the end
 `<ctrl-l>`<sup>ztc</sup> | Clear screen _(empties the input)_
 `<ctrl-m>`<sup>ztc</sup> | Submit the input <br> Open the command bar if closed <br> Close the command bar if empty | `<enter>`
-:o: `<ctrl-n>`<sup>ztc</sup> | Next line in history | `<down>`
-:x: `<ctrl-o>`<sup>ztc</sup> | Submit the input + display next line in history
-:o: `<ctrl-p>`<sup>ztc</sup> | Previous line in history | `<up>`
+`<ctrl-n>`<sup>ztc</sup> | Next line in history | `<down>`
+`<ctrl-o>`<sup>ztc</sup> | Submit the input + display next line in history
+`<ctrl-p>`<sup>ztc</sup> | Previous line in history | `<up>`
 `<ctrl-q>`<sup>_disabled_</sup> | Literal insert
 :x: `<ctrl-r>`<sup>ztc</sup> | Search backward in history
 :x: `<ctrl-s>`<sup>ztc</sup> | Search forward in history
@@ -87,8 +87,8 @@ Key | Description | Alias
 `<alt-d>`<sup>ztc</sup> | Forward delete from the cursor to the end of the current word
 `<alt-f>`<sup>ztc</sup> | Move the cursor one word right | `<alt-right>`
 `<alt-l>`<sup>ztc</sup> | Lowercase the current word
-:o: `<alt-n>`<sup>ztc</sup> | Next line in history based on the current input | `<alt-down>`
-:o: `<alt-p>`<sup>ztc</sup> | Previous line in history based on the current input | `<alt-up>`
+`<alt-n>`<sup>ztc</sup> | Next line in history based on the current input | `<alt-down>`
+`<alt-p>`<sup>ztc</sup> | Previous line in history based on the current input | `<alt-up>`
 `<alt-t>`<sup>ztc</sup> | Swap two words around the cursor
 `<alt-u>`<sup>ztc</sup> | Uppercase the current word
 
