@@ -41,7 +41,7 @@ Flare | Description
 --- | ---
 `@@` | Inserts a literal `@`
 `@n` `@newline` | Inserts a newline
-`@r` `@reset` | Restores the text color/style to default
+`@r` `@reset` | Restores the text style/color to default
 `@b` `@bold` | Makes the following text __bold__
 `@u` `@underline` | Makes the following text <ins>underlined</ins>
 `@i` `@invert` | Swaps the foreground and background colors
