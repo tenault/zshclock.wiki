@@ -1,6 +1,6 @@
 Under the hood, zshclock relies on `strftime`* to calculate dates. Therefore, when formatting the date (either in a config file or in the command bar), zshclock permits all expansions as defined by `strftime`.
 
-_\* Provided by the `zsh/datetime` built-in module, and so classifies as a "native zsh" command._
+<sup>_\* Provided by the `zsh/datetime` built-in module, and so classifies as a "native zsh" command._</sup>
 
 Format | Description | Example
 --- | --- | ---
