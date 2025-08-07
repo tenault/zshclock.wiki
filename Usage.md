@@ -3,9 +3,7 @@
 
 For the tables below, a command marked with `ztc` indicates this feature/behavior is new with zshclock, and is not present/usable in the original peaclock.
 
----
-
-### Shortcuts
+## Shortcuts
 
 When zshclock first starts up, all that's displayed is the default clockface (unless you've already setup a config file). Despite the lack of any visible input areas, there are several shortcuts you can use to quickly reconfigure the clock.
 
@@ -15,13 +13,11 @@ Shortcut | Description
 `:` `<enter>` | Open the [command bar](#command-bar)
 `<esc>` | Close the command bar <br> Clear status messages
 
----
-
-### Command Bar
+## Command Bar
 
 At the bottom of the clock is the command bar, where any and all settings can be adjusted on-the-fly. Whereas the shortcuts above provide for quick and easy clock adjustments, the command bar allows for the fine-tuning of any and every possible setting.
 
-#### Interactions
+### Interactions
 
 Using the command bar is fairly straight-forward, and works how you'd expect.
 
@@ -98,7 +94,7 @@ _Shortcut behaviors follow the actions described in `man bash` as closely as pos
 
 </details>
 
-#### Commands
+### Commands
 
 All zshclock commands are case-insensitive, meaning you can quit zshclock with `:qUiT` if you're, like, some kind of psychopath.
 
