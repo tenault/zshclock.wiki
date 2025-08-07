@@ -102,6 +102,7 @@ _Shortcut behaviors follow the actions described in `man bash` as closely as pos
 
 All zshclock commands are case-insensitive, meaning you can quit zshclock with `:qUiT` if you're, like, some kind of psychopath.
 
-Command | Description
---- | :---
+Command | Description | Arguments
+:---: | :--- | :---
 `q`<sup>ztc</sup> `quit` `exit` | Quits zshclock and returns to the terminal
+`date <format>` | Customizes the date line under the clock | <dl><dt>format</dt><dd>A string containing <a href="https://github.com/tenault/zshclock/wiki/Date-Formatting">strftime-compatible expansions</a> and <a href="https://github.com/tenault/zshclock/wiki/Flaring">flares</a></dd></dl>
