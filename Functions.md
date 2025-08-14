@@ -35,7 +35,7 @@ ztc:gizmo:steal array new_array # new_array=(one two @bthree@r four:ish five)
 
 ### Weaver
 
-`paint` renders each component line-by-line, top-to-bottom. However, especially when processing text for font rendering, it's much more useful for each component to process all the lines for the text one character at a time, resulting in a mixed-up array. `weave` reassembles this array back into the structure `paint` requires.
+`paint` renders each component line-by-line, top-to-bottom. However, especially when processing text for font rendering, it's much more useful for each component to process all the lines for each character iteratively, resulting in a mixed-up array. `weave` reassembles this array back into the structure `paint` requires.
 
 ID | Usage | Description
 :---: | :---: | :---
