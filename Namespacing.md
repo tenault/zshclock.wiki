@@ -1,0 +1,32 @@
+Because zsh is my own worst nightmare come to life, it has basically no ability for file-scoped functions. In other words, all the different function names across all the source files must be unique from one another, or else collisions will just straight up be ignored.
+
+The same goes for private variables. Technically, zsh provides `local` to try and restrict variables inside the function they're defined in, except that this completely falls apart for nested function calls (which is problem when your program is more or less _entirely_ comprised of nested function calls). So this means that _every goddamn private variable_ across _every goddamn file_ must also be unique from one another, including those stupid little throwaway variables in `for` loops :skull:
+
+Now, thankfully, variable collisions have been few and far in-between, and the naming workarounds have (in my opinion) greatly improved zshclock (there's a reason `ztc:stash` and `ztc:steal` use the variables `jewel` and `theft`). But it's at the point now where i'm running out of cool words in the thesaurus to use instead of `input` or `string`.
+
+So therefore, zshclock is implementing a namespacing format. Does this make the code harder to read? Marginally. Does this mean the letters `ztc` are gonna be repeated excessively in each file, to the point where you question whether it's all just a massive marketing conspiracy? No comment.
+
+It feels like a frustrating half-solution, but the only alternative is that each function and variable is a different dictionary word that only vaguely describes what it does, since the core collision problem isn't gonna magically go away. I'd rather have the code be more verbose than less, and at least this way functions can technically have the same names, at the cost of having to call something like `ztc:component:face:digital:order` instead of `digital:order`
+
+It's a small price to pay. Each file defines its own functions, and since I can't think of a compelling reason why those functions would ever need to recursively call each other, I think it's safe to have each file get its own unique namespace and id, and have each function in that file share it.
+
+For context, zshclock's source files are divided into several subfolders:
+
+- `cassettes` for bundles of small, repeatable code
+- `components` for clock components
+- `engines` for core clock algorithms and pipelines
+- `gizmos` for helper functions and zshclock-agnostic code
+
+The namespaces will come from the file paths and be part of the function names, and the IDs will be compressed versions of that (with some exceptions, such as assigning `z` for `core`, or `a` for components), and be attached to each variable.
+
+For easy reference, I'm listing everything here:
+
+ID | Namespace | Functions | File
+:---: | :---: | :---: | :---
+`ztcz` | `ztc:core:` | `build` `clean` `drive` `write` | [`core.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/core.zsh)
+`ztcpl` | `ztc:plonk:` | `plonk` `commands` `components` `flares` | [`plonk.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/plonk.zsh)
+`ztccz` | `ztc:cassette:core:` | `align` `cycle` | [`cassettes/core.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/cassettes/core.zsh)
+`ztccc` | `ztc:cassette:commander:` | `clear` `enter` `leave` `serve` `shift` `yield` | [`cassettes/commander.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/cassettes/commander.zsh)
+`ztcac` | `ztc:component:commander:` | `alter` `order` | [`components/commander.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/components/commander.zsh)
+`ztcad` | `ztc:component:date:` | `alter` `order` | [`components/date.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/components/date.zsh)
+`ztcafd` | `ztc:component:face:digital:` | `alter` `order` | [`components/faces/digital.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/components/faces/digital.zsh)
