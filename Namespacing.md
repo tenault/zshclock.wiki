@@ -23,10 +23,3 @@ For easy reference, I'm listing everything here:
 
 ID | Namespace | Functions | File
 :---: | :---: | :---: | :---
-`ztcz` | `ztc:core:` | `build` `clean` `drive` `write` | [`core.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/core.zsh)
-`ztcpl` | `ztc:plonk:` | `plonk` `commands` `components` `flares` | [`plonk.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/plonk.zsh)
-`ztccz` | `ztc:cassette:core:` | `align` `cycle` | [`cassettes/core.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/cassettes/core.zsh)
-`ztccc` | `ztc:cassette:commander:` | `clear` `enter` `leave` `serve` `shift` `yield` | [`cassettes/commander.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/cassettes/commander.zsh)
-`ztcac` | `ztc:component:commander:` | `alter` `order` | [`components/commander.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/components/commander.zsh)
-`ztcad` | `ztc:component:date:` | `alter` `order` | [`components/date.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/components/date.zsh)
-`ztcafd` | `ztc:component:face:digital:` | `alter` `order` | [`components/faces/digital.zsh`](https://github.com/tenault/zshclock/blob/main/cradle/components/faces/digital.zsh)
