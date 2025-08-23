@@ -1,35 +1,27 @@
-When zshclock first starts up, it runs `ztc:plonk` to init all the config settings. Once done, it then runs `ztc:build` (which, you guessed it, builds the clock, rendering each component statically) and `ztc:drive` (which handles actually updating each component, as well as pretty much everything else)
+Components are self-contained clock parts. They control what a part looks like, where it goes, and what it does.
 
-At minimum, each component should register a `zc:order:<name>` function, and define five variables inside it:
+Each component defines two functions: `build` and `cycle`. `build` is called once when the clock is first built (and whenever it resizes), and it's where a component's properties are declared (position, size, data format, etc). `cycle` is called on every clock cycle, and controls how the component data changes each cycle.
 
-- `ztc[<name>:h]` _(height)_
-- `ztc[<name>:w]` _(width)_
-- `ztc[<name>:y]` _(y-origin)_
-- `ztc[<name>:x]` _(x-origin)_
-- `ztc[<name>:data]`
+The following is a list of built-in properties for components to use. At minimum, a component must define `position` and `data`.
 
-The origin of each window is its top-left corner. Additionally, each component should also register a `ztc:alter:<name>` function which modifies `ztc[<name>:data]` every clock cycle. It's ___highly recommended___ to only store/retrieve component data with `ztc:stash` and `ztc:steal`, to ensure that flares are properly handled/escaped.
+Property | Explanation
+:---: | :---
+`pos` | Shorthand array to define `(y x h w)`, in that order.<br>Also permits:<ul><li><code>(auto)</code> — Calculates `h` and `w` based on `data`, and `x` and `y` based on `margin:auto`</li></ul>
+`x` | The x-origin of the component's top-left corner.
+`y` | The y-origin of the component's top-left corner.
+`w` | The width of the component.
+`h` | The height of the compoment.
+`margin` | Shorthand array to define `(margin:top margin:right margin:bottom margin:left)`, in that order<br>Also permits:<ul><li><code>(a b c) # -> margin:top margin:sides margin:bottom</code></li><li><code>(a b)   # -> margin:vertical margin:horizontal</code></li><li><code>(a)     # -> margin:all</code></li></ul>If `auto` is used, the margin is calculated to center the component in the middle of the viewport based on `h` and `w` from `pos`, or else is set to `0` if `x`/`y` are set to anything besides `auto`
+`margin:left` | The left margin.
+`margin:right` | The right margin.
+`margin:top` | The top margin.
+`margin:bottom` | The bottom margin.
+`padding` | Shorthand array to define `(padding:top padding:right padding:bottom padding:left)`, in that order<br>Also permits:<ul><li><code>(a b c) # -> padding:top padding:sides padding:bottom</code></li><li><code>(a b)   # -> padding:vertical padding:horizontal</code></li><li><code>(a)     # -> padding:all</code></li></ul>
+`padding:left` | The left padding.
+`padding:right` | The right padding.
+`padding:top` | The top padding.
+`padding:bottom` | The bottom padding.
+`data` | The data (component text) to display.
+`data:format` | The data format, such as `masked`, allowing for alternative rendering methods.
 
-> [!NOTE]
-> Your `ztc:order` function is what tells zshclock how big your component is, where it's located, and what's supposed to go inside it. The function can contain whatever you want, but should remain focused on the initial setup of your component, as it's only run when zshclock is first built, or whenever it resizes.
->
-> Your `ztc:alter` function, on the other hand, runs every clock refresh. If you want your component to remain static and never change, you can set `ztc[<name>:static]=1` and skip defining this function. Alternatively, you can modify the height, width, and/or origin here to make your component move around. 
 
-By convention, any other variables scoped locally inside the component should be prefixed with `_`, to help separate them from intentionally public variables.
-
-### List of Configurables
-
-All configurables take the form `ztc[<component>:<name>]`, where `<component>` is the name of your component, and `<name>` is the name of the configurable setting. Only the first five settings need to be declared by a component; all other settings are optional.
-
-Name | Type | Description
---- | --- | ---
-`h` | `Int` | Component height in lines
-`w` | `Int` | Component width in cells
-`y` | `Int` | Component y-origin
-`x` | `Int` | Component x-origin
-`data` | `String` | Component display data
-| |
-`overlay` | `Bool` | Controls whether this component floats above others or moves with them
-`static` | `Bool` | Declares whether this component mutates on clock refreshes
-| |
-`data:format` | `String` | If set to `masked`, this allows data to be transformed/expanded according to `data:key` during paints.
