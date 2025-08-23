@@ -377,11 +377,3 @@ case $_key in
 
 esac
 ```
-
----
-
-### 7. Limit core functions to five-letters
-
-This is the _only_ rule that actually contributes nothing to the codebase, and likely ruins readability, but the precedent was established and it won't be broken now. Every core function (`ztc:<function_name>`) is limited to a five-letter name, for literally no reason. Consider it a fun linguistic challenge. Examples include `ztc:write`, `ztc:alter`, `ztc:drive`, etc.
-
-In practice, you can most likely forget this rule exists. Component code (or anything else outside of the core functions) is not limited by this restriction, and the code you contribute will almost certainly not add a brand-new core function. But in the rare case you do exactly that, then keep the pattern going and give it a neat five-letter name.
