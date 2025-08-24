@@ -6,7 +6,7 @@ The following is a list of built-in properties for components to use. At minimum
 
 Property | Explanation
 :---: | :---
-`pos` | Shorthand array to define `(y x h w)`, in that order.<br>Also permits:<ul><li><code>(auto)</code> — Calculates `h` and `w` based on `data`, and `x` and `y` based on `margin:auto`</li></ul>
+`pos` | Shorthand array to define `(y x h w)`, in that order.<br>Also permits:<ul><li><code>(a b c) # -> x y h&w</code></li><li><code>(a b)   # -> x&y h&w</code></li><li><code>(a)     # -> x&y&h&w</code></li></ul>If `auto` is used, then `h` and `w` are calculated based on `data`, and `x` and `y` are based on `margin:auto`</li></ul>
 `x` | The x-origin of the component's top-left corner.
 `y` | The y-origin of the component's top-left corner.
 `w` | The width of the component.
